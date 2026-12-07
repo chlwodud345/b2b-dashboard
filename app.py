@@ -1286,8 +1286,8 @@ def render_product_monthly_trend(kp=""):
     sel=st.multiselect("상품 선택",pa['상품명'].tolist(),default=t5,key=f"{kp}_prod_trend" if kp else "prod_trend_main")
     if sel:
         td=filtered[filtered['상품명'].isin(sel)].groupby(['주문월','상품명'])['판매합계금액'].sum().reset_index(); td['주문월_kr']=ym_series_kr(td['주문월'])
-                fig=px.line(td,x='주문월_kr',y='판매합계금액',color='상품명',markers=True,color_discrete_sequence=COLORS,                     
-                            category_orders={'주문월_kr': ym_series_kr(pd.Series(sorted(td['주문월'].unique()))).tolist()})
+        fig=px.line(td,x='주문월_kr',y='판매합계금액',color='상품명',markers=True,color_discrete_sequence=COLORS,                     
+                    category_orders={'주문월_kr': ym_series_kr(pd.Series(sorted(td['주문월'].unique()))).tolist()})
         for tr in fig.data:
             tr.customdata=[f"{v:,.0f}원" for v in tr.y]; tr.hovertemplate='%{x}<br>'+(tr.name[:20]+'...' if len(tr.name)>20 else tr.name)+'<br>매출: %{customdata}<extra></extra>'
             if len(tr.name)>22: tr.name=tr.name[:22]+'...'
