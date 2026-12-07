@@ -1056,7 +1056,8 @@ def render_daily_sales_trend(kp=""):
 def render_type_monthly_sales(kp=""):
     st.markdown("#### 회원구분별 × 월별 매출 추이")
     tm_df = filtered.groupby(['주문월','주문자 구분'])['판매합계금액'].sum().reset_index(); tm_df['주문월_kr']=ym_series_kr(tm_df['주문월'])
-    fig = px.bar(tm_df,x='주문월_kr',y='판매합계금액',color='주문자 구분',color_discrete_sequence=COLORS)
+    fig = px.bar(tm_df,x='주문월_kr',y='판매합계금액',color='주문자 구분',color_discrete_sequence=COLORS,                  
+                 category_orders={'주문월_kr': ym_series_kr(pd.Series(sorted(tm_df['주문월'].unique()))).tolist()})
     for tr in fig.data: tr.customdata=[f"{v:,.0f}원" for v in tr.y]; tr.hovertemplate='%{x}<br>'+tr.name+': %{customdata}<extra></extra>'
     fig.update_layout(height=480,barmode='stack',margin=dict(l=70,r=30,t=50,b=70),legend=dict(orientation="h",yanchor="bottom",y=1.02,x=0,font=dict(size=11)))
     st.plotly_chart(fig, use_container_width=True, key=_k(kp,"type_monthly"))
@@ -1285,7 +1286,8 @@ def render_product_monthly_trend(kp=""):
     sel=st.multiselect("상품 선택",pa['상품명'].tolist(),default=t5,key=f"{kp}_prod_trend" if kp else "prod_trend_main")
     if sel:
         td=filtered[filtered['상품명'].isin(sel)].groupby(['주문월','상품명'])['판매합계금액'].sum().reset_index(); td['주문월_kr']=ym_series_kr(td['주문월'])
-        fig=px.line(td,x='주문월_kr',y='판매합계금액',color='상품명',markers=True,color_discrete_sequence=COLORS)
+                fig=px.line(td,x='주문월_kr',y='판매합계금액',color='상품명',markers=True,color_discrete_sequence=COLORS,                     
+                            category_orders={'주문월_kr': ym_series_kr(pd.Series(sorted(td['주문월'].unique()))).tolist()})
         for tr in fig.data:
             tr.customdata=[f"{v:,.0f}원" for v in tr.y]; tr.hovertemplate='%{x}<br>'+(tr.name[:20]+'...' if len(tr.name)>20 else tr.name)+'<br>매출: %{customdata}<extra></extra>'
             if len(tr.name)>22: tr.name=tr.name[:22]+'...'
@@ -1295,7 +1297,8 @@ def render_product_monthly_trend(kp=""):
 def render_new_member_trend(kp=""):
     st.markdown("#### 월별 신규가입자 추이 (회원타입별)")
     jm=filtered_members.groupby(['가입월','회원타입']).size().reset_index(name='가입자수'); jm['가입월_kr']=ym_series_kr(jm['가입월'])
-    fig=px.bar(jm,x='가입월_kr',y='가입자수',color='회원타입',color_discrete_sequence=COLORS)
+        fig=px.bar(jm,x='가입월_kr',y='가입자수',color='회원타입',color_discrete_sequence=COLORS,
+                   category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(jm['가입월'].unique()))).tolist()})
     for tr in fig.data: tr.hovertemplate='%{x}<br>'+tr.name+': %{y:,}처<extra></extra>'
     fig.update_layout(height=480,barmode='stack',margin=dict(l=60,r=30,t=50,b=70),legend=dict(orientation="h",yanchor="bottom",y=1.02,x=0,font=dict(size=11)))
     st.plotly_chart(fig, use_container_width=True, key=_k(kp,"new_member"))
@@ -1707,7 +1710,8 @@ def render_carefor_new_member_trend(kp=""):
     cf_filtered_local=filtered_members[filtered_members['회원타입']=='케어포']
     cj=cf_filtered_local.groupby(['가입월','회원등급']).size().reset_index(name='가입자수'); cj['가입월_kr']=ym_series_kr(cj['가입월'])
     ccl={'케어포-시설':'#3366CC','케어포-공생':'#E8853D','케어포-주야간':'#27AE60','케어포-방문':'#9B59B6','케어포-일반':'#F39C12','케어포-종사자':'#E74C3C','케어포-보호자':'#1ABC9C'}
-    fig=px.bar(cj,x='가입월_kr',y='가입자수',color='회원등급',color_discrete_map=ccl)
+        fig=px.bar(cj,x='가입월_kr',y='가입자수',color='회원등급',color_discrete_map=ccl,
+                   category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(cj['가입월'].unique()))).tolist()})
     for tr in fig.data: tr.hovertemplate='%{x}<br>'+tr.name+': %{y:,}처<extra></extra>'
     fig.update_layout(height=480,barmode='stack',margin=dict(l=60,r=20,t=30,b=100),legend=dict(orientation="h",yanchor="top",y=-0.12,x=0,font=dict(size=10)))
     st.plotly_chart(fig, use_container_width=True, key=_k(kp,"cf_new_member"))
@@ -1880,7 +1884,8 @@ def render_hospital_type_dist(kp=""):
             monthly = sub.groupby(['가입월','기관유형']).size().reset_index(name='가입자수')
             monthly['가입월_kr'] = ym_series_kr(monthly['가입월'])
             monthly = monthly.sort_values('가입월')
-            fig3 = px.bar(monthly, x='가입월_kr', y='가입자수', color='기관유형', color_discrete_sequence=COLORS)
+            fig3 = px.bar(monthly, x='가입월_kr', y='가입자수', color='기관유형', color_discrete_sequence=COLORS,
+                          category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(monthly['가입월'].unique()))).tolist()})
             for tr in fig3.data: tr.hovertemplate='%{x}<br>'+tr.name+': %{y:,}처<extra></extra>'
             fig3.update_layout(height=400, barmode='stack', margin=dict(l=60,r=30,t=30,b=70),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, font=dict(size=10)),
