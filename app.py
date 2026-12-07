@@ -1297,8 +1297,8 @@ def render_product_monthly_trend(kp=""):
 def render_new_member_trend(kp=""):
     st.markdown("#### 월별 신규가입자 추이 (회원타입별)")
     jm=filtered_members.groupby(['가입월','회원타입']).size().reset_index(name='가입자수'); jm['가입월_kr']=ym_series_kr(jm['가입월'])
-        fig=px.bar(jm,x='가입월_kr',y='가입자수',color='회원타입',color_discrete_sequence=COLORS,
-                   category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(jm['가입월'].unique()))).tolist()})
+    fig=px.bar(jm,x='가입월_kr',y='가입자수',color='회원타입',color_discrete_sequence=COLORS,
+               category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(jm['가입월'].unique()))).tolist()})
     for tr in fig.data: tr.hovertemplate='%{x}<br>'+tr.name+': %{y:,}처<extra></extra>'
     fig.update_layout(height=480,barmode='stack',margin=dict(l=60,r=30,t=50,b=70),legend=dict(orientation="h",yanchor="bottom",y=1.02,x=0,font=dict(size=11)))
     st.plotly_chart(fig, use_container_width=True, key=_k(kp,"new_member"))
@@ -1710,8 +1710,8 @@ def render_carefor_new_member_trend(kp=""):
     cf_filtered_local=filtered_members[filtered_members['회원타입']=='케어포']
     cj=cf_filtered_local.groupby(['가입월','회원등급']).size().reset_index(name='가입자수'); cj['가입월_kr']=ym_series_kr(cj['가입월'])
     ccl={'케어포-시설':'#3366CC','케어포-공생':'#E8853D','케어포-주야간':'#27AE60','케어포-방문':'#9B59B6','케어포-일반':'#F39C12','케어포-종사자':'#E74C3C','케어포-보호자':'#1ABC9C'}
-        fig=px.bar(cj,x='가입월_kr',y='가입자수',color='회원등급',color_discrete_map=ccl,
-                   category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(cj['가입월'].unique()))).tolist()})
+    fig=px.bar(cj,x='가입월_kr',y='가입자수',color='회원등급',color_discrete_map=ccl,
+               category_orders={'가입월_kr': ym_series_kr(pd.Series(sorted(cj['가입월'].unique()))).tolist()})
     for tr in fig.data: tr.hovertemplate='%{x}<br>'+tr.name+': %{y:,}처<extra></extra>'
     fig.update_layout(height=480,barmode='stack',margin=dict(l=60,r=20,t=30,b=100),legend=dict(orientation="h",yanchor="top",y=-0.12,x=0,font=dict(size=10)))
     st.plotly_chart(fig, use_container_width=True, key=_k(kp,"cf_new_member"))
